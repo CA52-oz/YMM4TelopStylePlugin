@@ -9,7 +9,7 @@
     <AssemblyTitle>テロップスタイル</AssemblyTitle>
     <Product>テロップスタイル</Product>
     <Version>1.0.0</Version>
-    <DefaultItemExcludes>$(DefaultItemExcludes);dist/**;scripts/**</DefaultItemExcludes>
+    <DefaultItemExcludes>$(DefaultItemExcludes);dist/**</DefaultItemExcludes>
     <YMM4DirPath Condition="'$(YMM4DirPath)' == ''">C:\tools\YukkuriMovieMaker_Dev\</YMM4DirPath>
   </PropertyGroup>
   <ItemGroup>
