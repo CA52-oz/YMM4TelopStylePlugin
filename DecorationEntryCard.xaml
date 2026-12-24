@@ -1,0 +1,46 @@
+<UserControl x:Class="DecorationHub.DecorationEntryCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:DecorationHub"
+             xmlns:ymm="clr-namespace:YukkuriMovieMaker.Controls;assembly=YukkuriMovieMaker.Plugin"
+             x:Name="root">
+    <Border BorderBrush="#50505A" BorderThickness="0,0,0,1" Margin="0,0,0,5" Padding="0,0,0,4">
+    <Expander x:Name="expander" IsExpanded="{Binding Entry.IsExpanded, ElementName=root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+        <Expander.Header>
+            <DockPanel LastChildFill="False">
+                <TextBlock Text="装飾" VerticalAlignment="Center" Margin="2,0,8,0"/>
+                <ComboBox x:Name="typeCombo" Width="115" SelectedValuePath="Tag"
+                          SelectionChanged="TypeCombo_SelectionChanged" VerticalAlignment="Center">
+                    <ComboBoxItem Content="縁取り" Tag="{x:Static local:DecorationType.Outline}"/>
+                    <ComboBoxItem Content="影" Tag="{x:Static local:DecorationType.Shadow}"/>
+                    <ComboBoxItem Content="縁取り＋影" Tag="{x:Static local:DecorationType.OutlineAndShadow}"/>
+                    <ComboBoxItem Content="縁取り（内側）" Tag="{x:Static local:DecorationType.InnerOutline}"/>
+                    <ComboBoxItem Content="影（内側）" Tag="{x:Static local:DecorationType.InnerShadow}"/>
+                    <ComboBoxItem Content="伸びる影" Tag="{x:Static local:DecorationType.LongShadow}"/>
+
+                    <ComboBoxItem Content="前景塗りつぶし" Tag="{x:Static local:DecorationType.FillForeground}"/>
+                    <ComboBoxItem Content="背景塗りつぶし" Tag="{x:Static local:DecorationType.FillBackground}"/>
+                    <ComboBoxItem Content="枠線" Tag="{x:Static local:DecorationType.FrameLine}"/>
+                </ComboBox>
+                <Button Content="▲" ToolTip="上へ" Click="MoveUp_Click" Margin="8,0,2,0" Padding="6,2"/>
+                <Button Content="▼" ToolTip="下へ" Click="MoveDown_Click" Margin="2,0" Padding="6,2"/>
+                <Button Content="複製" Click="Duplicate_Click" Margin="2,0" Padding="6,2"/>
+                <Button Content="削除" Click="Delete_Click" Margin="2,0" Padding="6,2"/>
+            </DockPanel>
+        </Expander.Header>
+        <StackPanel>
+            <StackPanel x:Name="outlineSection">
+                <ymm:PropertiesEditor x:Name="outlineEditor" BeginEdit="PropertiesEditor_BeginEdit" EndEdit="PropertiesEditor_EndEdit"/>
+            </StackPanel>
+            <StackPanel x:Name="shadowSection">
+                <ymm:PropertiesEditor x:Name="shadowEditor" BeginEdit="PropertiesEditor_BeginEdit" EndEdit="PropertiesEditor_EndEdit"/>
+            </StackPanel>
+            <StackPanel x:Name="patternSection">
+                <ymm:PropertiesEditor x:Name="patternEditor" BeginEdit="PropertiesEditor_BeginEdit" EndEdit="PropertiesEditor_EndEdit"/>
+            </StackPanel>
+            <ymm:PropertiesEditor x:Name="innerOutlineEditor" BeginEdit="PropertiesEditor_BeginEdit" EndEdit="PropertiesEditor_EndEdit"/>
+            <ymm:PropertiesEditor x:Name="propertiesEditor" BeginEdit="PropertiesEditor_BeginEdit" EndEdit="PropertiesEditor_EndEdit"/>
+        </StackPanel>
+    </Expander>
+    </Border>
+</UserControl>

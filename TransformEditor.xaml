@@ -1,0 +1,25 @@
+<UserControl x:Class="DecorationHub.TransformEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ymm="clr-namespace:YukkuriMovieMaker.Controls;assembly=YukkuriMovieMaker.Plugin"
+             x:Name="root">
+    <UserControl.Resources><BooleanToVisibilityConverter x:Key="BoolVisibility"/></UserControl.Resources>
+    <StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+            <StackPanel Orientation="Horizontal" Margin="0,0,16,0" ToolTip="傾斜変形を有効にします。">
+                <TextBlock Text="傾斜変形" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <ymm:ToggleSlider Value="{Binding Settings.SkewEnabled, ElementName=root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                  BeginEdit="Editor_BeginEdit" EndEdit="Editor_EndEdit"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" ToolTip="横方向と縦方向の拡大率を設定します。">
+                <TextBlock Text="拡大縮小" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <ymm:ToggleSlider Value="{Binding Settings.ZoomEnabled, ElementName=root, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                  BeginEdit="Editor_BeginEdit" EndEdit="Editor_EndEdit"/>
+            </StackPanel>
+        </StackPanel>
+        <ymm:PropertiesEditor x:Name="skewEditor" Visibility="{Binding Settings.SkewEnabled, ElementName=root, Converter={StaticResource BoolVisibility}}"
+                              BeginEdit="Editor_BeginEdit" EndEdit="Editor_EndEdit"/>
+        <ymm:PropertiesEditor x:Name="zoomEditor" Visibility="{Binding Settings.ZoomEnabled, ElementName=root, Converter={StaticResource BoolVisibility}}"
+                              BeginEdit="Editor_BeginEdit" EndEdit="Editor_EndEdit"/>
+    </StackPanel>
+</UserControl>
